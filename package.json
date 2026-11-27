@@ -1,0 +1,11 @@
+{
+  "name": "christmas-magic",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Upload a photo and get a Santa-inspired Christmas portrait with a greeting card to download and share.",
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "dev": "vercel dev"
+  }
+}

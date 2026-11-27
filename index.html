@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Merry Christmas! Your Santa Portrait</title>
+  <meta name="description" content="Make your Christmas extra special! Upload your photo and let the magic begin.">
+  <meta name="theme-color" content="#0B2A1F">
+
+  <!-- Link previews (WhatsApp, Facebook, X). Replace YOUR-SITE with your live domain after deploying. -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Merry Christmas! Turn your photo into a Santa portrait 🎅">
+  <meta property="og:description" content="Make your Christmas extra special! Upload your photo and let the magic begin.">
+  <meta property="og:image" content="https://YOUR-SITE.vercel.app/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <canvas id="snow" aria-hidden="true"></canvas>
+
+  <header class="hero">
+    <!-- Fairy-light garland with hanging ornaments -->
+    <svg class="garland" viewBox="0 0 1200 230" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+      <defs>
+        <filter id="glow" x="-200%" y="-200%" width="500%" height="500%">
+          <feGaussianBlur stdDeviation="5" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <radialGradient id="ornRed" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#E0485A"/><stop offset=".55" stop-color="#A3141F"/><stop offset="1" stop-color="#5A0A11"/></radialGradient>
+        <radialGradient id="ornGold" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#FFF3CF"/><stop offset=".5" stop-color="#D9B46A"/><stop offset="1" stop-color="#7E5C24"/></radialGradient>
+        <radialGradient id="ornGreen" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#4E9A72"/><stop offset=".55" stop-color="#1B5A3E"/><stop offset="1" stop-color="#0A2A1D"/></radialGradient>
+        <radialGradient id="ornWhite" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#E9E2D3"/><stop offset="1" stop-color="#A8A090"/></radialGradient>
+      </defs>
+      <path id="wire" d="M-40 14 Q150 120 300 34 Q450 120 600 34 Q750 120 900 34 Q1050 120 1240 14" fill="none" stroke="#2B3B2F" stroke-width="2.5"/>
+      <g id="bulbs"></g>
+      <g id="ornaments"></g>
+    </svg>
+
+    <div class="hero-copy">
+      <h1 class="script title">Merry Christmas!</h1>
+      <p class="intro">Make your Christmas extra special! Upload your photo and let the magic begin.</p>
+      <button class="btn btn-primary" id="heroUpload" type="button">Upload Your Photo</button>
+    </div>
+
+    <!-- Santa on snowy hills between Christmas trees -->
+    <svg class="scene" viewBox="0 0 1200 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <symbol id="tree" viewBox="0 0 120 180" overflow="visible">
+          <rect x="52" y="150" width="16" height="26" fill="#4A2E1A"/>
+          <polygon points="60,18 98,74 22,74" fill="#1E5C40"/>
+          <polygon points="60,46 108,118 12,118" fill="#174D35"/>
+          <polygon points="60,86 118,158 2,158" fill="#123F2B"/>
+          <path d="M34 70 Q60 84 88 66 M24 112 Q60 128 98 108 M14 152 Q60 168 108 148" stroke="#E2C68C" stroke-width="1.6" fill="none" opacity=".75"/>
+          <g class="tree-lights">
+            <circle cx="44" cy="74" r="3.2" fill="#FFE7A8"/><circle cx="72" cy="72" r="3.2" fill="#FF6B6B"/>
+            <circle cx="34" cy="116" r="3.2" fill="#FFF"/><circle cx="62" cy="122" r="3.2" fill="#FFE7A8"/><circle cx="90" cy="112" r="3.2" fill="#FF6B6B"/>
+            <circle cx="22" cy="154" r="3.2" fill="#FF6B6B"/><circle cx="50" cy="162" r="3.2" fill="#FFF"/><circle cx="80" cy="160" r="3.2" fill="#FFE7A8"/><circle cx="104" cy="150" r="3.2" fill="#FFF"/>
+          </g>
+          <path d="M60 2 L64.5 12 L75 13 L67 20 L69.5 31 L60 25.5 L50.5 31 L53 20 L45 13 L55.5 12 Z" fill="#F3D98F" filter="url(#glow2)"/>
+        </symbol>
+        <filter id="glow2" x="-100%" y="-100%" width="300%" height="300%">
+          <feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+
+      <path d="M0 250 Q250 200 520 245 T1200 230 V360 H0 Z" fill="#DCE6E4" opacity=".55"/>
+      <g class="far">
+        <use href="#tree" x="76" y="118" width="106" height="159"/>
+        <use href="#tree" x="190" y="146" width="88" height="132"/>
+        <use href="#tree" x="930" y="138" width="92" height="138"/>
+        <use href="#tree" x="1026" y="112" width="110" height="165"/>
+      </g>
+      <g class="near">
+        <use href="#tree" x="300" y="130" width="100" height="150"/>
+        <use href="#tree" x="790" y="110" width="110" height="165"/>
+      </g>
+      <path d="M0 292 Q300 250 600 290 T1200 282 V360 H0 Z" fill="#F7F4EC"/>
+
+      <!-- presents -->
+      <g>
+        <rect x="470" y="262" width="46" height="38" rx="3" fill="#1E5C40"/><rect x="489" y="262" width="8" height="38" fill="#E2C68C"/>
+        <path d="M493 262 q-14 -16 -20 -4 q6 8 20 4 q14 -16 20 -4 q-6 8 -20 4" fill="none" stroke="#E2C68C" stroke-width="3"/>
+        <rect x="520" y="276" width="30" height="24" rx="3" fill="#A3141F"/><rect x="532" y="276" width="6" height="24" fill="#F7F4EC"/>
+      </g>
+
+      <!-- Santa -->
+      <g class="santa">
+        <ellipse cx="690" cy="262" rx="44" ry="42" fill="#8A5A2B"/>
+        <path d="M660 226 q30 -14 60 0" stroke="#6E4520" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M553 300 Q548 222 600 207 Q652 222 647 300 Z" fill="#A3141F"/>
+        <rect x="594" y="214" width="12" height="80" fill="#FBF6EC"/>
+        <rect x="555" y="252" width="90" height="12" fill="#1B1613"/>
+        <rect x="590" y="249" width="20" height="18" rx="2" fill="none" stroke="#E2C68C" stroke-width="3.5"/>
+        <rect x="549" y="288" width="102" height="15" rx="7.5" fill="#FBF6EC"/>
+        <g class="wave">
+          <path d="M568 226 L532 186" stroke="#A3141F" stroke-width="19" stroke-linecap="round"/>
+          <circle cx="534" cy="189" r="10" fill="#FBF6EC"/>
+          <circle cx="527" cy="179" r="10" fill="#1E5C40"/>
+        </g>
+        <path d="M634 228 L664 254" stroke="#A3141F" stroke-width="19" stroke-linecap="round"/>
+        <circle cx="662" cy="252" r="10" fill="#FBF6EC"/><circle cx="670" cy="259" r="10" fill="#1E5C40"/>
+        <circle cx="600" cy="181" r="26" fill="#F2C9A8"/>
+        <circle cx="586" cy="188" r="6" fill="#EF9A8A" opacity=".7"/><circle cx="614" cy="188" r="6" fill="#EF9A8A" opacity=".7"/>
+        <path d="M572 186 Q568 232 600 240 Q632 232 628 186 Q616 204 600 201 Q584 204 572 186 Z" fill="#FBF6EC"/>
+        <ellipse cx="592" cy="196" rx="9" ry="5" fill="#FBF6EC"/><ellipse cx="608" cy="196" rx="9" ry="5" fill="#FBF6EC"/>
+        <circle cx="600" cy="189" r="4.5" fill="#E39276"/>
+        <path d="M589 178 q3 -3 6 0 M605 178 q3 -3 6 0" stroke="#2A1E18" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <path d="M574 166 Q574 132 608 126 Q640 128 652 162 L644 166 Q636 146 620 146 Z" fill="#A3141F"/>
+        <rect x="570" y="160" width="62" height="15" rx="7.5" fill="#FBF6EC"/>
+        <circle cx="650" cy="167" r="9" fill="#FBF6EC"/>
+      </g>
+    </svg>
+  </header>
+
+  <main>
+    <section class="studio" id="studio" aria-labelledby="studioTitle">
+      <h2 id="studioTitle" class="studio-title">Your Christmas portrait</h2>
+
+      <div class="frame" id="frame">
+        <svg class="holly" viewBox="0 0 90 60" aria-hidden="true">
+          <path d="M44 34 C30 10 12 14 4 20 C14 22 14 30 8 34 C18 34 20 42 18 48 C30 40 36 42 44 34 Z" fill="#1E5C40"/>
+          <path d="M46 34 C60 10 78 14 86 20 C76 22 76 30 82 34 C72 34 70 42 72 48 C60 40 54 42 46 34 Z" fill="#174D35"/>
+          <circle cx="40" cy="36" r="6" fill="#C0182A"/><circle cx="50" cy="36" r="6" fill="#A3141F"/><circle cx="45" cy="44" r="6" fill="#C0182A"/>
+          <circle cx="38" cy="34" r="1.6" fill="#fff" opacity=".7"/><circle cx="48" cy="34" r="1.6" fill="#fff" opacity=".7"/>
+        </svg>
+        <div class="mat">
+          <div class="well" id="well" data-state="empty">
+            <label class="dropzone" id="dropzone" for="fileInput">
+              <svg viewBox="0 0 48 48" class="drop-icon" aria-hidden="true"><path d="M24 4 L27 18 L40 12 L30 23 L44 26 L30 29 L40 40 L27 33 L24 46 L21 33 L8 40 L18 29 L4 26 L18 23 L8 12 L21 18 Z" fill="currentColor"/></svg>
+              <span class="drop-main">Tap to choose a photo</span>
+              <span class="drop-sub">or drag one here. JPG, PNG or WebP.</span>
+            </label>
+            <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" class="visually-hidden">
+            <img id="previewImg" class="photo" alt="Your uploaded photo" hidden>
+            <img id="resultImg" class="photo result" alt="Your photo transformed into a Santa Christmas portrait" hidden>
+            <div class="working" id="working" hidden>
+              <div class="star-spin" aria-hidden="true"></div>
+              <p id="workingMsg" aria-live="polite">Stitching the red velvet coat…</p>
+              <p class="working-sub">This usually takes 20 to 60 seconds.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="error" id="error" role="alert" hidden></div>
+
+      <!-- Step: tips (before upload) -->
+      <div class="panel" id="panelTips">
+        <p class="tips">For the best likeness, use a clear, well-lit photo where faces are easy to see.</p>
+      </div>
+
+      <!-- Step: preview -->
+      <div class="panel" id="panelPreview" hidden>
+        <label class="consent">
+          <input type="checkbox" id="consent">
+          <span>This is my photo, or everyone in it has said it's okay to use.</span>
+        </label>
+        <button class="btn btn-primary" id="transformBtn" type="button" disabled>Create My Christmas Portrait</button>
+        <button class="btn-link" id="changeBtn" type="button">Choose a different photo</button>
+      </div>
+
+      <!-- Step: result -->
+      <div class="panel result-panel" id="panelResult" hidden>
+        <article class="greeting">
+          <h3 class="script greeting-title">Merry Christmas! 🎄✨</h3>
+          <p>May your days be filled with happiness, your heart with warmth, and your life with countless beautiful moments.</p>
+          <p>Wishing you love, laughter, success and a magical year ahead!</p>
+        </article>
+
+        <blockquote class="quote">
+          <p>The magic of Christmas is not in the presents, but in the presence of love, kindness and the people who make life beautiful.</p>
+        </blockquote>
+
+        <div class="actions">
+          <button class="btn btn-primary" id="downloadBtn" type="button">Download Your Christmas Portrait</button>
+          <button class="btn btn-gold" id="shareBtn" type="button">Share Your Christmas Wishes</button>
+        </div>
+
+        <div class="share-row" id="shareRow" aria-label="Share the website">
+          <a class="chip" id="waLink" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="chip" id="fbLink" target="_blank" rel="noopener">Facebook</a>
+          <a class="chip" id="xLink" target="_blank" rel="noopener">X</a>
+          <a class="chip" id="tgLink" target="_blank" rel="noopener">Telegram</a>
+          <button class="chip" id="copyLink" type="button">Copy link</button>
+        </div>
+        <p class="share-hint" id="shareHint">On a computer, download your portrait first, then attach it to your message.</p>
+
+        <button class="btn-link" id="againBtn" type="button">Make another portrait</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p><strong>Your privacy:</strong> your photo is sent securely to our AI image service only to create your portrait. We never save it, and the finished portrait exists only on your device until you download or share it.</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
